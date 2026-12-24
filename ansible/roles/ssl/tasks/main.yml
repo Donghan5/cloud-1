@@ -1,3 +1,4 @@
+---
 - name: Create private TLS directory
   ansible.builtin.file:
     path: /etc/nginx/ssl
@@ -21,7 +22,7 @@
   ansible.builtin.stat:
     path: /etc/nginx/ssl/key.pem
   register: cloud1_private_key
-  
+
 - name: Generate self-signed certificate when neither TLS file exists
   ansible.builtin.command:
     argv:
